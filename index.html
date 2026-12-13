@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookit — UI/UX Case Study & Design System</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cookit: {
+                            terracotta: '#C8452D',
+                            terracottaDark: '#B03A24',
+                            auburn: '#421912',
+                            auburnDark: '#2E110C',
+                            cream: '#FAF6F5',
+                            creamLight: '#FDF4F2',
+                            creamBorder: '#F5DDD8',
+                            basil: '#2E7D5B',
+                            saffron: '#E59A24',
+                            accentLight: '#FF8A75'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles, Grids & Animations -->
+    <style>
+        :root {
+            --bg-grid: #ffffff;
+            --grid-line: rgba(66, 25, 18, 0.045);
+            --card-bg: #ffffff;
+            --card-border: #ece6e4;
+            --text-main: #1c1210;
+            --text-body: #3f3330;
+            --text-muted: #6e5f5b;
+            --accent: #c8452d;
+            --shadow-card: 0 10px 30px rgba(46, 17, 12, 0.05);
+            --radius-card: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            color: var(--text-main);
+            background-color: var(--bg-grid);
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVBAR ========== */
+        #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 14px 20px; }
+        .nav-bar {
+            max-width: 1120px; margin: 0 auto; height: 60px; padding: 0 10px 0 16px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.05);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            transition: background .25s, box-shadow .25s;
+        }
+        #navbar.scrolled .nav-bar, #navbar.open .nav-bar {
+            background: rgba(46,17,12,0.92); box-shadow: 0 10px 30px rgba(46,17,12,0.25);
+        }
+        #navbar a { text-decoration: none; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+        .nav-mark { width: 34px; height: 34px; border-radius: 10px; background: #C8452D; display: grid; place-items: center; }
+        .nav-links { display: flex; gap: 2px; }
+        .nav-links a { color: rgba(255,237,228,0.78); font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: 10px; transition: color .2s, background .2s; }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+        .nav-links a.current { color: #fff; background: rgba(255,255,255,0.14); }
+        .nav-cta { background: #fff; color: #421912; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 10px; white-space: nowrap; transition: background .2s; }
+        .nav-cta:hover { background: #FDF0EC; }
+        .nav-toggle { display: none; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; place-items: center; }
+        #navbar a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid #FFB59C; outline-offset: 2px; }
+        @media (max-width: 1023px) {
+            .nav-cta { display: none; }
+            .nav-toggle { display: grid; }
+            .nav-links {
+                display: none; position: absolute; top: 68px; left: 0; right: 0;
+                flex-direction: column; padding: 10px; border-radius: 16px;
+                background: rgba(46,17,12,0.97); box-shadow: 0 18px 40px rgba(46,17,12,0.35);
+            }
+            .nav-links a { font-size: 14px; padding: 11px 14px; }
+            #navbar.open .nav-links { display: flex; }
+        }
+
+        /* Architectural Grid Backgrounds */
+        .architectural-grid {
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(to right, rgba(66, 25, 18, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(66, 25, 18, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+
+        /* Hero: langit gelap -> lengkung cahaya terakota -> memudar ke putih */
+        .hero-terracotta-glow {
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse 95% 600px at 50% 0,
+                    #4A170F 0%, #2E0F0A 38%, #6E2014 64%, #B93A23 82%,
+                    #EE6A45 95%, rgba(255, 158, 122, 0.6) 106%, rgba(255, 170, 140, 0) 138%),
+                linear-gradient(180deg,
+                    #2A0D08 0, #8E2C1B 260px, #D9553A calc(100% - 330px),
+                    #F4A58C calc(100% - 230px), #FCE4DC calc(100% - 140px), #FFFFFF calc(100% - 24px));
+        }
+
+        /* Pudaran bawah: menyatu penuh ke putih */
+        .hero-terracotta-glow::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 260px;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 25%, rgba(255,255,255,0.55) 52%,
+                rgba(255,255,255,0.88) 74%, #FFFFFF 90%);
+        }
+
+        /* Garis grid bagian berikutnya muncul perlahan */
+        #goals.architectural-grid {
+            background-image:
+                linear-gradient(180deg, #FFFFFF 0, rgba(255,255,255,0) 160px),
+                linear-gradient(to right, rgba(66, 25, 18, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(66, 25, 18, 0.045) 1px, transparent 1px);
+            background-size: 100% 100%, 56px 56px, 56px 56px;
+        }
+
+        /* Bintang halus & berkas cahaya vertikal */
+        .hero-terracotta-glow::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 460px;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, rgba(255, 233, 220, 0.9) 0 1px, transparent 1.6px),
+                radial-gradient(circle, rgba(255, 200, 175, 0.6) 0 1px, transparent 1.6px),
+                linear-gradient(180deg, transparent, rgba(255, 190, 160, 0.35), transparent),
+                linear-gradient(180deg, transparent, rgba(255, 190, 160, 0.25), transparent);
+            background-size: 173px 131px, 97px 89px, 1px 190px, 1px 150px;
+            background-position: 20px 30px, 60px 70px, 27% 20px, 73% 60px;
+            background-repeat: repeat, repeat, no-repeat, no-repeat;
+            -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+            mask-image: linear-gradient(180deg, #000 55%, transparent);
+        }
+
+        .dark-architectural-grid {
+            background-color: #421912;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+
+        .profile-gradient-bg {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF4F2 65%, #F8E5E0 100%);
+        }
+
+        /* Floating Animation for Hero Food & Ingredients */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-2deg); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: floatReverse 4.8s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #421912;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8452D;
+            border-radius: 4px;
+        }
+
+        /* Scroll Reveal Transitions */
+        .reveal-item,
+        .reveal-left,
+        .reveal-right,
+        .reveal-zoom,
+        .reveal {
+            opacity: 0;
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-item, .reveal { transform: translateY(28px); }
+        .reveal-left { transform: translateX(-36px); }
+        .reveal-right { transform: translateX(36px); }
+        .reveal-zoom { transform: scale(0.93) translateY(18px); }
+
+        .reveal-item.active,
+        .reveal-left.active,
+        .reveal-right.active,
+        .reveal-zoom.active,
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) translateX(0) scale(1);
+        }
+
+        .delay-100, .delay-1 { transition-delay: 100ms; }
+        .delay-200, .delay-2 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+
+        /* Case Study Cards */
+        .case-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: 32px 36px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(200, 69, 45, 0.35);
+            box-shadow: 0 16px 36px rgba(46, 17, 12, 0.08);
+        }
+
+        .section-title-accent::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin: 10px auto 0;
+            border-radius: 999px;
+            background-color: var(--accent);
+        }
+
+        /* ==========================================
+           SUBTLE CROSS DOUBLE MARQUEE RIBBON
+           ========================================== */
+        .marquee-cross-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ribbon-track {
+            position: absolute;
+            left: -5%;
+            width: 110%;
+            padding: 16px 0;
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .ribbon-back {
+            transform: rotate(4.4deg);
+            background: linear-gradient(90deg, #3D1710 0%, #5A2319 50%, #421912 100%);
+            border-top: 1px solid rgba(255, 180, 162, 0.25);
+            border-bottom: 1px solid rgba(255, 180, 162, 0.25);
+            box-shadow: 0 10px 25px rgba(46, 17, 12, 0.28);
+            z-index: 1;
+        }
+
+        .ribbon-front {
+            transform: rotate(-4.4deg);
+            background: linear-gradient(90deg, #B8422A 0%, #D94E34 50%, #C8452D 100%);
+            border-top: 1px solid rgba(253, 186, 116, 0.45);
+            border-bottom: 1px solid rgba(253, 186, 116, 0.45);
+            box-shadow: 0 14px 32px rgba(46, 17, 12, 0.42);
+            z-index: 2;
+        }
+
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes marqueeRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .animate-marquee-left,
+        .animate-marquee-right {
+            display: flex;
+            flex-shrink: 0;
+            width: max-content;
+            white-space: nowrap;
+        }
+
+        .animate-marquee-left {
+            animation: marqueeLeft 28s linear infinite;
+        }
+
+        .animate-marquee-right {
+            animation: marqueeRight 30s linear infinite;
+        }
+
+        .marquee-cross-wrapper:hover .animate-marquee-left,
+        .marquee-cross-wrapper:hover .animate-marquee-right {
+            animation-play-state: paused;
+        }
+
+        @media (max-width: 640px) {
+            .case-card {
+                padding: 24px;
+            }
+            .marquee-cross-wrapper {
+                height: 125px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-[#2D201D] bg-white selection:bg-[#C8452D] selection:text-white">
+
+    <!-- Floating Feedback Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-[#421912] text-white border border-[#FF7A5C] px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <span class="w-2 h-2 rounded-full bg-[#FF7A5C] shrink-0"></span>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <!-- ====================================================================
+        1. STICKY NAVBAR & HERO SECTION (BURGER REFERENCE LAYOUT + RAMEN PHOTO)
+       ==================================================================== -->
+    <nav id="navbar" aria-label="Navigasi utama">
+        <div class="nav-bar">
+            <a href="#top" class="nav-brand">
+                <span >
+                    <img src="logo.png" alt="Logo Cookit" class="w-full h-full object-cover">
+                </span>
+                CookKit
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#empathize">Empathize</a>
+                <a href="#define">Define</a>
+                <a href="#ideate">Ideate</a>
+                <a href="#prototype">Prototype</a>
+                <a href="#test">Test</a>
+                <a href="#profile">Profile</a>
+            </div>
+            <a href="https://www.figma.com/design/ockLqz4znBlWjLNeSSx493/UI-KIT-COOKPAD?node-id=3-113&t=V6ZeGPct7PXlxOMt-1" class="nav-cta">Lihat Prototipe</a>
+            <button type="button" class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="top" class="hero-terracotta-glow text-white relative">
+        <!-- Hero Main Area (Mengadaptasi Layout Poster Burger dengan Foto Ramen) -->
+        <header class="relative overflow-hidden pt-36 sm:pt-44 pb-36 sm:pb-52">
+
+            <!-- Ornamen Aksen Daun Bawang / Cabai Melayang -->
+            <span class="hidden md:block absolute left-[14%] top-16 text-2xl opacity-80 animate-float-reverse pointer-events-none">🌶️</span>
+            <span class="hidden md:block absolute right-[15%] top-16 text-2xl opacity-80 animate-float-slow pointer-events-none">🥢</span>
+            <span class="hidden md:block absolute left-[18%] bottom-36 text-2xl opacity-80 animate-float-slow pointer-events-none">🧄</span>
+            <span class="hidden md:block absolute right-[18%] bottom-36 text-2xl opacity-80 animate-float-reverse pointer-events-none">🌿</span>
+
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center relative z-10">
+
+                <!-- Oversized Display Headline (Gaya Tipografi Tebal Bertumpuk ala Referensi) -->
+                <h1 class="max-w-4xl mx-auto text-4xl sm:text-6xl md:text-7xl font-semibold text-white tracking-tight leading-[1.05] drop-shadow-[0_6px_18px_rgba(46,17,12,0.55)] reveal-item delay-100 active">
+                    Bahan segar, <br class="hidden sm:inline" />
+                    <span class="italic font-medium text-[#FFE3D6]">langsung masak</span>
+                </h1>
+
+                <!-- Badge fitur -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mt-7 mb-6">
+                    <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-sm text-[#FFE3D6] text-[11px] font-semibold">⏱️ 15 Menit Siap</span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-sm text-[#FFE3D6] text-[11px] font-semibold">🌿 Zero Waste</span>
+                    <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-sm text-[#FFE3D6] text-[11px] font-semibold">🔥 Takaran Pas</span>
+                </div>
+
+                <!-- Subtitle Deskripsi Case Study -->
+                <p class="max-w-2xl mx-auto text-sm sm:text-base text-orange-50 leading-relaxed mb-9 reveal-item delay-300 active">
+                    Studi kasus UI/UX & sistem desain untuk aplikasi layanan paket masak harian anti-ribet—dirancang agar siapa pun bisa menyajikan hidangan hangat di rumah tanpa sisa bahan terbuang.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 reveal-item delay-300 active">
+                    <a href="https://www.figma.com/design/ockLqz4znBlWjLNeSSx493/UI-KIT-COOKPAD?node-id=3-113&t=V6ZeGPct7PXlxOMt-1" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#2E110C] hover:bg-[#421912] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-[#C8452D]/30 transition transform hover:-translate-y-1">
+                        Eksplor Prototipe
+                    </a>
+                    <a href="#goals" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white hover:bg-orange-50 text-[#8C2318] border border-[#F5DDD8] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition transform hover:-translate-y-0.5">
+                        Lihat Studi Kasus
+                    </a>
+                </div>
+            </div>
+
+        </header>
+    </div>
+
+    <!-- ====================================================================
+    3. KENAPA COOKIT? & DESIGN GOALS (BACKGROUND PUTIH)
+   ==================================================================== -->
+<section id="goals" class="scroll-mt-20 architectural-grid text-[#1C1210] py-20 sm:py-24 border-b border-stone-100 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left: Kenapa Cookit? -->
+            <div class="lg:col-span-6 space-y-5 reveal-left">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-[#1C1210]">
+                    Kenapa <span class="text-[#C8452D]">CookKit?</span>
+                </h2>
+                <p class="text-sm sm:text-base text-[#3F3330] leading-relaxed">
+                    Proyek ini berfokus pada penyelesaian <strong class="text-[#1C1210]">pain points</strong> nyata yang dialami anak kos, Ibu Rumah Tangga (IRT), pelaku UMKM kuliner, hingga penulis resep: takaran bumbu yang sering abstrak (<em>“secukupnya”</em>), kesulitan mengonversi skala porsi, keterbatasan <em>budget</em> serta alat masak, hingga repotnya mendokumentasikan langkah memasak.
+                </p>
+                <p class="text-sm sm:text-base text-[#3F3330] leading-relaxed">
+                    Tujuannya adalah menghadirkan aplikasi pendamping masak yang presisi, fleksibel, dan ramah pemula—mengubah aktivitas memasak harian maupun pengelolaan resep menjadi pengalaman yang anti-gagal dan menyenangkan.
+                </p>
+            </div>
+
+            <!-- Right: Elevated Design Goals Card -->
+            <div class="lg:col-span-6 reveal-right">
+                <div class="rounded-3xl bg-[#FAF6F5] border border-[#ECE6E4] p-7 sm:p-8 shadow-lg transition-all duration-300 hover:border-[#C8452D]/40">
+                    <h3 class="text-xl font-extrabold text-[#1C1210] mb-6">Design Goals</h3>
+
+                    <div class="space-y-6">
+                        <!-- Goal 1 -->
+                        <div class="flex items-start gap-4 transition-transform hover:translate-x-1 duration-200">
+                            <div class="w-11 h-11 rounded-2xl bg-[#C8452D] text-white flex items-center justify-center shrink-0 shadow-md text-lg">⚖️</div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-[#1C1210]">Smart Portion &amp; Measurement</h4>
+                                <p class="text-xs sm:text-sm text-[#3F3330] mt-1 leading-relaxed">
+                                    Konversi takaran bahan dan bumbu otomatis sesuai jumlah porsi—baik untuk makan harian maupun skala UMKM—agar tidak salah takar atau menyisakan bahan terbuang.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Goal 2 -->
+                        <div class="flex items-start gap-4 transition-transform hover:translate-x-1 duration-200">
+                            <div class="w-11 h-11 rounded-2xl bg-[#C8452D] text-white flex items-center justify-center shrink-0 shadow-md text-lg">🍳</div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-[#1C1210]">Budget &amp; Tool-Aware Discovery</h4>
+                                <p class="text-xs sm:text-sm text-[#3F3330] mt-1 leading-relaxed">
+                                    Pencarian resep cerdas yang menyesuaikan anggaran, bahan tersedia di dapur, serta keterbatasan peralatan masak (seperti <em>rice cooker</em> atau satu wajan).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Goal 3 -->
+                        <div class="flex items-start gap-4 transition-transform hover:translate-x-1 duration-200">
+                            <div class="w-11 h-11 rounded-2xl bg-[#C8452D] text-white flex items-center justify-center shrink-0 shadow-md text-lg">🔥</div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-[#1C1210]">Seamless Recipe &amp; Warm Identity</h4>
+                                <p class="text-xs sm:text-sm text-[#3F3330] mt-1 leading-relaxed">
+                                    Kemudahan mencatat langkah resep (dukungan input suara &amp; struktur jelas) dalam palet Terracotta <span class="font-mono font-semibold text-[#C8452D]">#C8452D</span> yang hangat dan menggugah selera.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ====================================================================
+        SUBTLE CROSS DOUBLE MARQUEE RIBBON BANNER
+       ==================================================================== -->
+    <div class="marquee-cross-wrapper architectural-grid">
+        <div class="ribbon-track ribbon-back">
+            <div class="animate-marquee-right flex items-center gap-8 font-sm text-xs sm:text-base uppercase tracking-widest text-orange-200/90">
+                <span>SEGAR SETIAP PAGI</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>COLD-CHAIN DELIVERY 4°C</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>RESEP PRAKTIS PEMULA</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>TANPA SISA BUMBU</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>HEMAT WAKTU BELANJA</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>SEGAR SETIAP PAGI</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>COLD-CHAIN DELIVERY 4°C</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>RESEP PRAKTIS PEMULA</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>TANPA SISA BUMBU</span>
+                <span class="text-[#FF8A75]">✦</span>
+                <span>HEMAT WAKTU BELANJA</span>
+                <span class="text-[#FF8A75]">✦</span>
+            </div>
+        </div>
+
+        <div class="ribbon-track ribbon-front">
+            <div class="animate-marquee-left flex items-center gap-10 font-black text-sm sm:text-lg uppercase tracking-widest text-white">
+                <span>COOKIT MEAL-KIT</span>
+                <span>•</span>
+                <span>MASAK ENAK NGGAK HARUS MAHAL</span>
+                <span>•</span>
+                <span>ZERO FOOD WASTE</span>
+                <span>•</span>
+                <span>15-MINUTE PREP</span>
+                <span>•</span>
+                <span>TAKARAN PAS</span>
+                <span>•</span>
+                <span>COOKIT MEAL-KIT</span>
+                <span>•</span>
+                <span>MASAK ENAK NGGAK HARUS MAHAL</span>
+                <span>•</span>
+                <span>ZERO FOOD WASTE</span>
+                <span>•</span>
+                <span>15-MINUTE PREP</span>
+                <span>•</span>
+                <span>TAKARAN PAS</span>
+                <span>•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+        4. PROSES DESAIN: 1. EMPATHIZE, 2. DEFINE & 3. IDEATE
+       ==================================================================== -->
+    <section id="empathize" class="scroll-mt-20 architectural-grid py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            
+            <!-- 1. Empathize Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                <h2 class="text-3xl sm:text-4xl font-black text-[#1C1210] section-title-accent">1. Empathize</h2>
+                <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">
+                    Memahami kebiasaan belanja, kendala waktu di dapur, dan ekspektasi kesegaran bahan melalui riset kuantitatif & wawancara mendalam.
+                </p>
+            </div>
+
+            <!-- Figma Board Embed -->
+            <div class="relative w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 mb-10 reveal-item delay-100" style="height: 520px;">
+                <iframe 
+                    style="border: 0;" 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/board/0wHsILhxFZ50f4sWjw3hWw/Empathize?node-id=0-1&t=XHGSkB1OGU8hRPmc-1" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Empathize Insights Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7 mb-24">
+                <!-- Kartu Kiri: Metodologi Riset -->
+                <article class="case-card reveal-item delay-100">
+                    <h3 class="text-xl font-extrabold text-[#1C1210] mb-5">Metodologi Riset</h3>
+                    <ul class="list-disc pl-5 space-y-3.5 text-sm sm:text-[15px] text-[#3F3330] leading-relaxed">
+                        <li>
+                            <strong class="text-[#1C1210]">Wawancara:</strong> Dilakukan kepada 4 segmen responden utama—yakni anak kos, Ibu Rumah Tangga (IRT), pelaku UMKM, dan penulis resep di Cookpad—untuk menggali kebiasaan memasak, tantangan takaran bahan, efisiensi waktu prep, serta kebutuhan pengelolaan resep harian.
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Kartu Kanan: Key Interview Insights -->
+                <article class="case-card reveal-item delay-200">
+                    <h3 class="text-xl font-extrabold text-[#1C1210] mb-5">Key Interview Insights</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-sm sm:text-[15px] font-bold text-[#C8452D] mb-1">Takaran Resep & Porsi Presisi (Main Problem): </h4>
+                            <p class="text-sm sm:text-[15px] text-[#3F3330] leading-relaxed">Pengguna kesulitan dengan takaran abstrak seperti "secukupnya", terpaksa membuang sisa bahan beli dengan uang pas-pasan, hingga kesulitan mengonversi resep rumahan (4 porsi) menjadi skala usaha (50 porsi).</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-[15px] font-bold text-[#C8452D] mb-1">Pencarian & Navigasi Praktis:</h4>
+                            <p class="text-sm sm:text-[15px] text-[#3F3330] leading-relaxed">Pengguna cepat lelah menggulir hasil pencarian yang terlalu banyak dan membutuhkan filter resep berdasarkan anggaran (budget) serta ketersediaan alat masak.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-[15px] font-bold text-[#C8452D] mb-1">Keterbatasan Alat & Modal:</h4>
+                            <p class="text-sm sm:text-[15px] text-[#3F3330] leading-relaxed">Anak kos dan pengguna rumahan sering melewatkan resep tertentu karena hanya memiliki peralatan terbatas (seperti rice cooker, satu wajan, atau tidak memiliki ulekan).</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm sm:text-[15px] font-bold text-[#C8452D] mb-1">Kemudahan Dokumentasi & Unggah Resep:</h4>
+                            <p class="text-sm sm:text-[15px] text-[#3F3330] leading-relaxed">Penulis resep dan IRT kesulitan memotret langkah memasak saat tangan berminyak sehingga terpaksa memasak ulang akibat foto langkah yang buram (blur).</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 2. Define Section -->
+            <div id="define" class="scroll-mt-24 mb-24">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <h2 class="text-3xl sm:text-4xl font-black text-[#1C1210] section-title-accent">2. Define</h2>
+                    <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">
+                        Berdasarkan hasil empathy, kami mendefinisikan masalah inti dan merumuskan peluang solusi untuk aplikasi Cookit.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- Problem Statement -->
+                    <article class="case-card reveal delay-1">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#C8452D] mb-4">Problem Statement</h3>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-[#3F3330]">
+                            "Pengguna dengan kebutuhan memasak yang beragam—mulai dari anak kos dan Ibu Rumah Tangga dengan modal serta peralatan terbatas, hingga pelaku UMKM dan penulis resep—memerlukan panduan resep dengan takaran bumbu yang presisi, penyesuaian porsi otomatis, serta alur pencarian dan dokumentasi yang praktis, sehingga mereka tidak mengalami kegagalan masak, membuang sisa bahan, maupun kesulitan mengonversi skala resep."
+                        </p>
+                    </article>
+
+                    <!-- How Might We (HMW) -->
+                    <article class="case-card reveal delay-2">
+                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#C8452D] mb-4">How Might We (HMW)</h3>
+                        <ol class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#3F3330]">
+                            <li>1. Bagaimana kita dapat menyederhanakan penyesuaian jumlah porsi agar takaran bumbu dan bahan otomatis terhitung akurat—baik untuk porsi harian maupun skala besar (UMKM)?</li>
+                            <li>2. Bagaimana kita dapat membantu pengguna menemukan resep yang relevan secara cepat berdasarkan budget, bahan yang dimiliki, dan keterbatasan alat masak?</li>
+                            <li>3. Bagaimana kita dapat memudahkan proses penulisan, pemotretan langkah memasak, dan validasi resep agar lebih praktis dan tidak merepotkan saat di dapur?</li>
+                        </ol>
+                    </article>
+                </div>
+
+                <!-- Prioritas Masalah -->
+                <article class="case-card mt-7 reveal delay-2">
+                    <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#C8452D] mb-4">Prioritas Masalah</h3>
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-[#3F3330] mb-4">
+                        Kami memprioritaskan fitur dengan dampak tertinggi (Highest Impact) dalam mencegah kegagalan takaran, mengurangi sisa bahan, serta mempercepat pencarian maupun penulisan resep.
+                    </p>
+                    <p class="text-sm sm:text-[15px] font-bold text-[#1C1210] mb-2.5">Top Priorities:</p>
+                    <ul class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-[#3F3330]">
+                        <li><strong class="text-[#1C1210]">1. Dynamic Portion &amp; Smart Measurement:</strong> Pengaturan jumlah porsi otomatis yang mengonversi takaran bumbu secara presisi (menghindari takaran abstrak "secukupnya" maupun salah hitung skala).</li>
+                        <li><strong class="text-[#1C1210]">2. Budget, Ingredient &amp; Tool-Based Filter:</strong> Pencarian resep cerdas dengan filter berdasarkan anggaran, bahan yang sudah ada di dapur, serta ketersediaan alat masak (seperti rice cooker atau satu wajan).</li>
+                        <li><strong class="text-[#1C1210]">3. Hands-Free Recipe Writing &amp; Step Guide:</strong> Kemudahan pencatatan resep (termasuk dukungan input suara), tata letak bahan-langkah yang terstruktur, serta panduan visual yang jelas dan mudah diikuti.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- 3. Ideate Section -->
+            <div id="ideate" class="scroll-mt-24">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                    <h2 class="text-3xl sm:text-4xl font-black text-[#1C1210] section-title-accent">3. Ideate</h2>
+                    <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">
+                        Tahap eksplorasi ide solusi, mulai dari brainstorming kasar hingga struktur aplikasi dan alur pemesanan yang matang.
+                    </p>
+                </div>
+
+                <!-- Crazy 8's & Brainstorming -->
+                <div class="mb-12 reveal-item delay-100">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1C1210] mb-4">Crazy 8's &amp; Brainstorming</h3>
+                    <div class="w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-white">
+                        <div class="relative w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 mb-10 reveal-item delay-100" style="height: 520px;">
+                            <iframe 
+                                style="border: 0;" 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/7bE2c1uYeNTnQTJ2hO7gE5/Crazy-8-s---Brainstorming-CookKit?node-id=1-13&t=KLEz2RHUSx1p8wJ2-1" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- WireFlow -->
+                <div class="mb-12 reveal-item delay-100">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1C1210] mb-4">WireFlow</h3>
+                    <div class="w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-white">
+                        <div class="relative w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 mb-10 reveal-item delay-100" style="height: 520px;">
+                            <iframe 
+                                style="border: 0;" 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HSmqYyL3SAQgRdka8f2Hz7/WIREFLOW?node-id=107-2&t=6QuhLKFWbyLt7yZS-1" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- IA -->
+                <div class="mb-12 reveal-item delay-100">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1C1210] mb-4">Information Architecture</h3>
+                    <div class="w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-white">
+                        <div class="relative w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 mb-10 reveal-item delay-100" style="height: 520px;">
+                            <iframe 
+                                style="border: 0;" 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/HSmqYyL3SAQgRdka8f2Hz7/WIREFLOW?node-id=170-2&t=6QuhLKFWbyLt7yZS-1" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- UI KIT -->
+                <div class="mb-12 reveal-item delay-100">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1C1210] mb-4">UI Kit</h3>
+                    <div class="w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-white">
+                        <div class="relative w-full rounded-3xl overflow-hidden border border-stone-200 shadow-md bg-stone-50 mb-10 reveal-item delay-100" style="height: 520px;">
+                            <iframe 
+                                style="border: 0;" 
+                                width="100%" 
+                                height="100%" 
+                                src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/ockLqz4znBlWjLNeSSx493/UI-KIT-COOKPAD?node-id=0-1&t=V6ZeGPct7PXlxOMt-1" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ====================================================================
+        5. 4. PROTOTYPE
+       ==================================================================== -->
+    <section id="prototype" class="scroll-mt-20 dark-architectural-grid text-white py-20 sm:py-24 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+
+            <!-- 4. Prototype Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                <h2 class="text-3xl sm:text-4xl font-black text-white section-title-accent">
+                    4. Prototype
+                </h2>
+                <p class="text-sm sm:text-base text-orange-100/85 mt-4 leading-relaxed">
+                   Purwarupa interaktif CookKit yang menghadirkan konversi takaran porsi presisi, filter resep sesuai budget dan alat masak, serta fitur pencatatan resep praktis.
+                </p>
+            </div>
+
+            <!-- Figma Board / Prototype Embed -->
+            <div class="relative w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#2E110C] reveal-item delay-100" style="height: 540px;">
+                <iframe 
+                    class="w-full h-full border-0"
+                    src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/ockLqz4znBlWjLNeSSx493/UI-KIT-COOKPAD?node-id=3-113&t=V6ZeGPct7PXlxOMt-1" 
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ====================================================================
+        6. 5. TEST & DESIGN SYSTEM
+       ==================================================================== -->
+    <section id="test" class="scroll-mt-20 architectural-grid py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+            <!-- 5. Test Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-item">
+                <h2 class="text-3xl sm:text-4xl font-black text-[#1C1210] section-title-accent">5. Test</h2>
+                <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">
+                    Validasi langsung bersama pengguna untuk menguji keakuratan konversi takaran porsi otomatis, kemudahan filter resep berdasarkan budget &amp; alat masak, serta alur pencatatan resep.
+                </p>
+                <div class="text-xs sm:text-sm text-[#3F3330] mt-4 bg-[#FAF6F5] border border-[#ECE6E4] rounded-2xl p-4 text-left sm:text-center">
+                    <strong class="text-[#C8452D]">Skenario Task Utama:</strong> <em>"Cari resep masakan dengan budget di bawah Rp25.000 menggunakan rice cooker, lalu ubah skala takaran dari 2 porsi menjadi 5 porsi dan simpan catatan langkah memasaknya."</em>
+                </div>
+            </div>
+
+            <!-- Grid Dokumentasi Foto & Hasil Pengujian Task -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 mb-10 items-stretch">
+                <!-- Left: Dokumentasi Foto Usability Testing + Metode Testing -->
+                <div class="lg:col-span-5 reveal-left flex">
+                    <div class="rounded-3xl overflow-hidden border border-[#ECE6E4] shadow-md bg-[#FAF6F5] p-6 flex flex-col justify-between w-full">
+                        <div>
+                            <!-- Foto Dokumentasi Pengguna Menguji Prototipe -->
+                            <div class="relative aspect-4/3 rounded-2xl overflow-hidden border border-stone-200 shadow-inner mb-5 group bg-stone-900">
+                                <img 
+                                    src="foto-test.jpeg" 
+                                    alt="Dokumentasi sesi Usability Testing prototipe aplikasi Cookit oleh partisipan" 
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                >
+                                <!-- Subtle Gradient Overlay & Badge -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#2E110C]/85 via-transparent to-black/20"></div>
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-[#421912]/85 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold">
+                                        Usability Testing Session
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-full bg-[#2E7D5B] text-white text-[11px] font-bold shadow">
+                                        100% Task Success
+                                    </span>
+                                </div>
+                                <div class="absolute bottom-3 left-4 right-4 text-white">
+                                    <p class="text-xs font-semibold text-orange-100">Observasi Langsung Prototipe Figma</p>
+                                    <p class="text-[11px] text-white/80">Pengujian skenario pencarian resep hemat &amp; konversi porsi otomatis</p>
+                                </div>
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-[#1C1210] mb-3">Metode Testing</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-[#3F3330] leading-relaxed">
+                                <li><strong class="text-[#1C1210]">Metode:</strong> Moderated Qualitative Usability Testing</li>
+                                <li><strong class="text-[#1C1210]">Teknik:</strong> Task-based scenario, <em>think-aloud</em> &amp; wawancara pasca-tes</li>
+                                <li><strong class="text-[#1C1210]">Partisipan:</strong> 5 responden (anak kos, IRT, pelaku UMKM &amp; penulis resep)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Tabel Hasil Pengujian Task -->
+                <div class="lg:col-span-7 reveal-right flex">
+                    <div class="case-card w-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-5">
+                                <h3 class="text-lg font-extrabold text-[#1C1210]">Hasil Pengujian Task</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FDF4F2] text-[#C8452D] border border-[#F5DDD8]">4/4 Task Berhasil</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="border-b border-stone-200 text-[#1C1210]">
+                                            <th class="py-3 pr-4 font-extrabold">Task Pengujian</th>
+                                            <th class="py-3 px-4 font-extrabold">Status</th>
+                                            <th class="py-3 pl-4 font-extrabold">Hasil &amp; Observasi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-stone-100 text-[#3F3330]">
+                                        <tr>
+                                            <td class="py-4 pr-4 font-semibold text-[#1C1210]">1. Filter Resep via Budget &amp; Alat Masak</td>
+                                            <td class="py-4 px-4 whitespace-nowrap">
+                                                <span class="inline-flex items-center gap-1.5 font-bold text-[#2E7D5B] bg-[#2E7D5B]/10 px-2.5 py-1 rounded-full text-xs">
+                                                    <span>✓</span> Berhasil
+                                                </span>
+                                            </td>
+                                            <td class="py-4 pl-4">Responden menemukan resep <em>rice cooker</em> sesuai anggaran dalam &lt; 15 detik.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4 font-semibold text-[#1C1210]">2. Konversi Takaran Porsi Otomatis</td>
+                                            <td class="py-4 px-4 whitespace-nowrap">
+                                                <span class="inline-flex items-center gap-1.5 font-bold text-[#2E7D5B] bg-[#2E7D5B]/10 px-2.5 py-1 rounded-full text-xs">
+                                                    <span>✓</span> Berhasil
+                                                </span>
+                                            </td>
+                                            <td class="py-4 pl-4">Perubahan gramasi bumbu dari 2 ke 5 porsi langsung terbaca jelas tanpa hitung manual.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4 font-semibold text-[#1C1210]">3. Cek Ketersediaan Bahan &amp; Estimasi Biaya</td>
+                                            <td class="py-4 px-4 whitespace-nowrap">
+                                                <span class="inline-flex items-center gap-1.5 font-bold text-[#2E7D5B] bg-[#2E7D5B]/10 px-2.5 py-1 rounded-full text-xs">
+                                                    <span>✓</span> Berhasil
+                                                </span>
+                                            </td>
+                                            <td class="py-4 pl-4">Fitur centang bahan yang sudah ada membantu mencegah pemborosan belanja.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-4 pr-4 font-semibold text-[#1C1210]">4. Mencatat &amp; Menyimpan Langkah Resep</td>
+                                            <td class="py-4 px-4 whitespace-nowrap">
+                                                <span class="inline-flex items-center gap-1.5 font-bold text-[#2E7D5B] bg-[#2E7D5B]/10 px-2.5 py-1 rounded-full text-xs">
+                                                    <span>✓</span> Berhasil
+                                                </span>
+                                            </td>
+                                            <td class="py-4 pl-4">Struktur langkah memasak &amp; opsi input cepat mudah digunakan saat praktik di dapur.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Metrik Evaluasi -->
+                        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-stone-100 text-center">
+                            <div class="rounded-2xl bg-[#FAF6F5] p-3">
+                                <p class="text-lg sm:text-xl font-black text-[#C8452D]">4.8 / 5</p>
+                                <p class="text-[11px] font-medium text-stone-600">Skor Kemudahan (SEQ)</p>
+                            </div>
+                            <div class="rounded-2xl bg-[#FAF6F5] p-3">
+                                <p class="text-lg sm:text-xl font-black text-[#2E7D5B]">100%</p>
+                                <p class="text-[11px] font-medium text-stone-600">Completion Rate</p>
+                            </div>
+                            <div class="rounded-2xl bg-[#FAF6F5] p-3">
+                                <p class="text-lg sm:text-xl font-black text-[#1C1210]">88</p>
+                                <p class="text-[11px] font-medium text-stone-600">Skor SUS (Grade A)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Pengguna & Hasil Perbaikan (Improvement) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7 mb-8">
+                <!-- Feedback Pengguna -->
+                <article class="case-card reveal-item delay-100">
+                    <h3 class="text-lg font-extrabold text-[#C8452D] mb-4">Feedback Pengguna</h3>
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div>
+                            <p class="font-bold text-[#1C1210] mb-1.5">Q1: Bagaimana pengalaman menggunakan konversi porsi &amp; filter alat masak?</p>
+                            <blockquote class="pl-3.5 border-l-2 border-[#C8452D] italic text-[#3F3330] leading-relaxed">
+                                “Sangat terbantu! Takaran bumbunya langsung berubah presisi ke gram dan sendok saat porsi digeser, jadi nggak takut keasinan lagi.”
+                            </blockquote>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#1C1210] mb-1.5">Q2: Kendala apa yang sempat ditemui saat mencoba prototipe?</p>
+                            <blockquote class="pl-3.5 border-l-2 border-[#C8452D] italic text-[#3F3330] leading-relaxed">
+                                “Tombol pengaturan porsi dan opsi filter peralatan masak di halaman awal sempat terlewat karena posisinya terlalu menyatu dengan daftar kategori.”
+                            </blockquote>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Hasil & Perbaikan (Improvement) -->
+                <article class="case-card reveal-item delay-200">
+                    <h3 class="text-lg font-extrabold text-[#C8452D] mb-4">Hasil &amp; Perbaikan (Improvement)</h3>
+                    <div class="space-y-4 text-xs sm:text-sm text-[#3F3330] leading-relaxed">
+                        <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100">
+                            <p>
+                                <strong class="text-red-700">Before:</strong> Pengaturan skala porsi tersembunyi di dalam lipatan detail bahan, dan filter alat masak belum memiliki ikon visual yang kontras.
+                            </p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                            <p>
+                                <strong class="text-[#2E7D5B]">After:</strong> Menempatkan <em>stepper</em> porsi interaktif secara <em>sticky</em> di atas daftar bahan dengan label konversi otomatis, serta menambahkan <em>quick-filter chips</em> berikon (Budget, Rice Cooker, 1 Wajan) di bawah kolom pencarian.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Kesimpulan Box -->
+            <div class="rounded-3xl bg-[#FDF4F2] border border-[#F5DDD8] p-7 sm:p-8 mb-8 reveal-item">
+                <h3 class="text-base sm:text-lg font-extrabold text-[#C8452D] mb-2">Kesimpulan Hasil Testing</h3>
+                <p class="text-xs sm:text-sm text-[#3F3330] leading-relaxed">
+                    Berdasarkan hasil pengujian bersama 5 responden, solusi desain pada aplikasi <strong>Cookit</strong> terbukti efektif menjawab masalah utama pengguna: konversi takaran porsi otomatis menghilangkan kebingungan takaran abstrak, filter berbasis budget serta alat masak mempercepat penemuan resep relevan, dan antarmuka pencatatan resep mempermudah dokumentasi saat memasak. Iterasi desain pada kontras kontrol porsi dan filter cepat berhasil meningkatkan kejelasan navigasi secara signifikan.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ====================================================================
+        7. CREATOR PROFILE (EDITORIAL CARD + BENTO METADATA)
+       ==================================================================== -->
+    <section id="profile" class="scroll-mt-20 architectural-grid py-24 sm:py-28 border-t border-stone-200/70 relative overflow-hidden">
+        <!-- Ambient Soft Terracotta Glow -->
+        <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-[radial-gradient(circle,rgba(200,69,45,0.09)_0%,rgba(255,255,255,0)_70%)]"></div>
+
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal-item">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#C8452D] mb-2">
+                        <span class="w-6 h-[2px] bg-[#C8452D]"></span>
+                        Creator &amp; Designer
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-[#1C1210] tracking-tight">
+                        Behind <span class="italic font-medium text-[#C8452D]">CookKit.</span>
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-500 max-w-xs leading-relaxed">
+                    Merancang pengalaman digital yang hangat, presisi, dan berpusat pada kebutuhan nyata pengguna.
+                </p>
+            </div>
+
+            <!-- Main Creator Showcase Card -->
+            <div class="rounded-[32px] bg-white border border-[#ECE6E4] shadow-[0_24px_60px_rgba(46,17,12,0.08)] overflow-hidden reveal-zoom">
+                <!-- Top Decorative Terracotta Header Strip -->
+                <div class="h-28 sm:h-32 bg-gradient-to-r from-[#2E110C] via-[#6E2014] to-[#C8452D] relative overflow-hidden px-6 sm:px-10 flex items-center justify-end">
+                    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#FFE3D6 1px, transparent 1px); background-size: 16px 16px;"></div>
+                </div>
+
+                <!-- Card Content Body -->
+                <div class="px-6 sm:px-10 pb-9 sm:pb-10">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 -mt-14 sm:-mt-16 mb-7">
+                        <!-- Avatar with Ring & Status -->
+                        <div class="relative inline-block self-center sm:self-auto">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-[28px] overflow-hidden border-[5px] border-white shadow-xl bg-gradient-to-br from-[#421912] to-[#C8452D]">
+                                <img 
+                                    src="https://ui-avatars.com/api/?name=Indah+Ayu+Astuti&background=C8452D&color=fff&size=256&bold=true" 
+                                    alt="Indah Ayu Astuti" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Identity & Short Bio -->
+                    <div class="text-center sm:text-left">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                            <h3 class="text-2xl sm:text-3xl font-black text-[#1C1210] tracking-tight">Indah Ayu Astuti</h3>
+                            <span class="inline-block self-center sm:self-auto font-mono text-xs font-semibold px-3 py-1 rounded-lg bg-[#FDF4F2] text-[#C8452D] border border-[#F5DDD8]">
+                                NIM: 254311002
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#3F3330] mt-3 leading-relaxed max-w-2xl">
+                            Berfokus merancang produk digital yang empatik, terstruktur, dan berorientasi pada solusi nyata. Melalui studi kasus <strong class="text-[#1C1210]">Cookit</strong>, saya mengeksplorasi bagaimana presisi takaran dan kemudahan akses dapat mengurangi hambatan memasak sehari-hari.
+                        </p>
+                    </div>
+
+                    <!-- Mini Bento Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-7 pt-7 border-t border-stone-100">
+                        <div class="rounded-2xl bg-[#FAF6F5] border border-[#ECE6E4]/80 p-4 transition hover:border-[#C8452D]/35">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Metodologi</p>
+                            <p class="text-sm font-extrabold text-[#C8452D] mt-1">Design Thinking</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Empathize, Define, Ideate, Prototype &amp; Test</p>
+                        </div>
+                        <div class="rounded-2xl bg-[#FAF6F5] border border-[#ECE6E4]/80 p-4 transition hover:border-[#C8452D]/35">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Scope Kerja</p>
+                            <p class="text-sm font-extrabold text-[#1C1210] mt-1">End-to-End UI/UX</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Riset Pengguna hingga Validasi</p>
+                        </div>
+                        <div class="rounded-2xl bg-[#FAF6F5] border border-[#ECE6E4]/80 p-4 transition hover:border-[#C8452D]/35">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Design Stack</p>
+                            <p class="text-sm font-extrabold text-[#1C1210] mt-1">Figma &amp; FigJam</p>
+                            <p class="text-xs text-stone-500 mt-0.5">UI Kit, Wireflow &amp; Prototype</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================================================================
+        8. DARK TERRACOTTA FOOTER
+       ==================================================================== -->
+    <footer class="dark-architectural-grid text-white relative overflow-hidden border-t border-white/10">
+        <!-- Top Terracotta Accent Line -->
+        <div class="h-1 w-full bg-gradient-to-r from-[#421912] via-[#C8452D] to-[#FF8A75]"></div>
+
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-10 relative z-10">
+            <!-- Top Row: Brand Statement & Back-to-Top CTA -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/10">
+                <div class="max-w-md">
+                    <a href="#top" class="inline-flex items-center gap-3 text-white font-extrabold text-xl tracking-tight">
+                       <span>
+                            <img src="logo.png" alt="Logo Cookit" class="w-full h-full object-cover">
+                        </span>
+                        CookKit
+                    </a>
+                    <p class="text-xs sm:text-sm text-orange-100/75 mt-3.5 leading-relaxed">
+                        Bahan segar, takaran presisi, langsung masak. Studi kasus UI/UX &amp; Design System untuk pengalaman memasak harian yang anti-gagal.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.figma.com/design/ockLqz4znBlWjLNeSSx493/UI-KIT-COOKPAD?node-id=3-113&t=V6ZeGPct7PXlxOMt-1" class="px-5 py-2.5 rounded-full bg-[#C8452D] hover:bg-[#B03A24] text-white text-xs font-bold tracking-wide transition shadow-lg shadow-black/20">
+                        Buka Prototipe
+                    </a>
+                    <a href="#top" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-orange-100 text-xs font-semibold transition">
+                        Kembali ke Atas
+                        <span aria-hidden="true">↑</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Middle Row: Structured Case Study Navigation -->
+            <div class="py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-orange-200/50">Tahapan Studi Kasus</span>
+                <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-orange-100/80">
+                    <a href="#goals" class="hover:text-[#FF8A75] transition">Overview</a>
+                    <a href="#empathize" class="hover:text-[#FF8A75] transition">01. Empathize</a>
+                    <a href="#define" class="hover:text-[#FF8A75] transition">02. Define</a>
+                    <a href="#ideate" class="hover:text-[#FF8A75] transition">03. Ideate</a>
+                    <a href="#prototype" class="hover:text-[#FF8A75] transition">04. Prototype</a>
+                    <a href="#test" class="hover:text-[#FF8A75] transition">05. Test</a>
+                    <a href="#profile" class="hover:text-[#FF8A75] transition">Profile</a>
+                </nav>
+            </div>
+
+            <!-- Bottom Row: Signature & Copyright -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-orange-200/65">
+                <p>
+                    Crafted with <span class="text-[#FF8A75]">♥</span> by <strong class="text-white font-semibold">Indah Ayu Astuti</strong> (254311002)
+                </p>
+                <p>
+                    UI/UX Case Study &amp; Design System • 2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====================================================================
+        JAVASCRIPT LOGIC
+       ==================================================================== -->
+    <script>
+        // --- Navbar: latar saat scroll, menu aktif & menu mobile ---
+        (() => {
+            const nav = document.getElementById('navbar');
+            const toggle = nav.querySelector('.nav-toggle');
+            const links = [...nav.querySelectorAll('.nav-links a')];
+
+            const update = () => {
+                nav.classList.toggle('scrolled', window.scrollY > 24);
+                let current = null;
+                links.forEach(a => {
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (target && target.getBoundingClientRect().top <= 140) current = a;
+                });
+                links.forEach(a => a.classList.toggle('current', a === current));
+            };
+            const setOpen = open => {
+                nav.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', open);
+                toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+            };
+
+            toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+            links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+
+        // --- Toast Notification Helper ---
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        // --- Unified Scroll Reveal Intersection Observer ---
+        function initScrollReveal() {
+            const elements = document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right, .reveal-zoom, .reveal');
+
+            if (!('IntersectionObserver' in window)) {
+                elements.forEach(el => el.classList.add('active', 'is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active', 'is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -45px 0px',
+                threshold: 0.12
+            });
+
+            elements.forEach(el => observer.observe(el));
+        }
+
+        // --- Initialize on Page Load ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
